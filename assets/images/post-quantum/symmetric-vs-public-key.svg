@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 820" role="img" aria-labelledby="title desc">
+  <title id="title">Symmetric and public-key cryptography have different jobs and quantum risks</title>
+  <desc id="desc">Symmetric AES encryption uses a shared secret to protect bulk data and is affected differently by Grover's algorithm than RSA and elliptic-curve public-key mechanisms are by Shor's algorithm. ML-KEM is for key establishment, while ML-DSA and SLH-DSA are for signatures.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#52647a"/>
+    </marker>
+    <style>
+      text { font-family: "IBM Plex Sans", "Segoe UI", Arial, sans-serif; fill: #18283d; }
+      .heading { font-size: 31px; font-weight: 700; }
+      .subheading { font-size: 20px; font-weight: 700; letter-spacing: .7px; }
+      .label { font-size: 19px; font-weight: 700; }
+      .body { font-size: 17px; }
+      .small { font-size: 15px; }
+      .tiny { font-size: 13px; }
+    </style>
+  </defs>
+  <rect width="1480" height="820" rx="24" fill="#f4f7fb"/>
+  <text x="56" y="62" class="heading">Two cryptographic jobs, two different quantum risks</text>
+  <text x="56" y="96" class="body" fill="#43536a">Public-key methods help establish secrets or prove identity; symmetric encryption protects the data itself.</text>
+
+  <rect x="40" y="126" width="690" height="470" rx="20" fill="#ffffff" stroke="#d7e0eb" stroke-width="2"/>
+  <rect x="40" y="126" width="690" height="8" rx="4" fill="#3979c6"/>
+  <text x="70" y="177" class="subheading" fill="#244f91">SYMMETRIC DATA ENCRYPTION</text>
+  <text x="70" y="207" class="small" fill="#52647a">Both sides use the same secret key.</text>
+
+  <rect x="70" y="238" width="145" height="94" rx="14" fill="#edf4ff" stroke="#6a91c5" stroke-width="2"/>
+  <text x="142" y="273" text-anchor="middle" class="label">Sender</text>
+  <text x="142" y="301" text-anchor="middle" class="small">shared secret</text>
+  <path d="M221 285H252" stroke="#52647a" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="264" y="238" width="154" height="94" rx="14" fill="#e8f4ff" stroke="#4776a8" stroke-width="2"/>
+  <text x="341" y="273" text-anchor="middle" class="label">AES-GCM</text>
+  <text x="341" y="301" text-anchor="middle" class="small">encrypts data</text>
+  <path d="M424 285H455" stroke="#52647a" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="467" y="238" width="99" height="94" rx="14" fill="#f1f4f8" stroke="#8092a8" stroke-width="2"/>
+  <text x="516" y="273" text-anchor="middle" class="label">Cipher-</text>
+  <text x="516" y="297" text-anchor="middle" class="label">text</text>
+  <path d="M572 285H594" stroke="#52647a" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="604" y="238" width="96" height="94" rx="14" fill="#edf8f2" stroke="#5c9973" stroke-width="2"/>
+  <text x="652" y="273" text-anchor="middle" class="label">Receiver</text>
+  <text x="652" y="301" text-anchor="middle" class="tiny">same key</text>
+
+  <rect x="70" y="362" width="630" height="92" rx="14" fill="#fff7df" stroke="#d3a33b" stroke-width="2"/>
+  <text x="94" y="394" class="label" fill="#805b13">Grover: a quadratic search speedup</text>
+  <text x="94" y="422" class="small">It affects brute-force security margins, not AES like Shor affects RSA/ECC.</text>
+  <text x="94" y="444" class="tiny">Key size matters; symmetric encryption remains useful with appropriate parameters.</text>
+  <text x="70" y="500" class="small" fill="#43536a">AES protects bulk traffic and stored data after a session key is established.</text>
+  <text x="70" y="530" class="small" fill="#43536a">“Quantum-safe” is shorthand—not a claim of zero quantum impact.</text>
+
+  <rect x="750" y="126" width="690" height="470" rx="20" fill="#ffffff" stroke="#d7e0eb" stroke-width="2"/>
+  <rect x="750" y="126" width="690" height="8" rx="4" fill="#b75d51"/>
+  <text x="780" y="177" class="subheading" fill="#9a4138">CLASSICAL PUBLIC-KEY CRYPTOGRAPHY</text>
+  <text x="780" y="207" class="small" fill="#52647a">Public/private keys support different tasks.</text>
+
+  <rect x="780" y="238" width="182" height="94" rx="14" fill="#fff0ee" stroke="#d36b5e" stroke-width="2"/>
+  <text x="871" y="271" text-anchor="middle" class="label">Public key</text>
+  <text x="871" y="300" text-anchor="middle" class="small">can be shared</text>
+  <path d="M968 285H1002" stroke="#52647a" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="1014" y="238" width="182" height="94" rx="14" fill="#fff0ee" stroke="#d36b5e" stroke-width="2"/>
+  <text x="1105" y="271" text-anchor="middle" class="label">RSA / DH / ECC</text>
+  <text x="1105" y="300" text-anchor="middle" class="small">establish keys</text>
+  <path d="M1202 285H1236" stroke="#52647a" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="1248" y="238" width="162" height="94" rx="14" fill="#f1ebfb" stroke="#8061b1" stroke-width="2"/>
+  <text x="1329" y="271" text-anchor="middle" class="label">Private key</text>
+  <text x="1329" y="300" text-anchor="middle" class="small">kept secret</text>
+
+  <rect x="780" y="362" width="630" height="92" rx="14" fill="#fff0ee" stroke="#d36b5e" stroke-width="2"/>
+  <text x="804" y="394" class="label" fill="#9a4138">Shor: threatens factoring and discrete logs</text>
+  <text x="804" y="422" class="small">A sufficiently capable quantum computer could undermine RSA and ECC/DH.</text>
+  <text x="804" y="444" class="tiny">This includes key establishment and signatures built on those assumptions.</text>
+  <text x="780" y="500" class="small" fill="#43536a">“Asymmetric” is not one operation: key exchange, encryption, and signatures differ.</text>
+  <text x="780" y="530" class="small" fill="#43536a">Modern connections use symmetric encryption for the bulk data.</text>
+
+  <rect x="40" y="620" width="1400" height="150" rx="20" fill="#e9f4f1" stroke="#b8d9ce" stroke-width="2"/>
+  <text x="70" y="661" class="subheading" fill="#246b58">POST-QUANTUM REPLACEMENTS ARE TASK-SPECIFIC</text>
+  <text x="70" y="699" class="body">ML-KEM establishes shared secrets; ML-DSA and SLH-DSA create digital signatures.</text>
+  <text x="70" y="732" class="body">Then AES or another symmetric cipher still encrypts the actual data.</text>
+  <text x="56" y="798" class="tiny" fill="#52647a">Conceptual overview. Actual protocol roles and quantum security depend on the selected standard, implementation, and deployment.</text>
+</svg>

@@ -1,0 +1,1673 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A practical guide to today's cryptography, quantum threats, NIST's post-quantum standards, and the migration from current to quantum-resistant systems.">
+      
+      
+        <meta name="author" content="Gaz Light">
+      
+      
+        <link rel="canonical" href="https://monkroasted.github.io/blog/2026/12/26/post-quantum-cryptography-explained-what-changes-what-doesnt-and-what-to-do-now/">
+      
+      
+        <link rel="prev" href="../../../10/27/global-coffee-industry-fb-private-equity--multi-engine-roll-up-master-report/">
+      
+      
+      
+        
+      
+      
+        <link rel="alternate" type="application/rss+xml" title="RSS feed" href="../../../../../feed_rss_created.xml">
+        <link rel="alternate" type="application/rss+xml" title="RSS feed of updated content" href="../../../../../feed_rss_updated.xml">
+      
+      <link rel="icon" href="../../../../../assets/images/gaz-light-favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Post-Quantum Cryptography Explained: What Changes, What Doesn't, and What to Do Now - Gaz Light</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans:300,300i,400,400i,700,700i%7CIBM+Plex+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"IBM Plex Sans";--md-code-font:"IBM Plex Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../stylesheets/layout.css">
+    
+      <link rel="stylesheet" href="../../../../../stylesheets/tables.css">
+    
+      <link rel="stylesheet" href="../../../../../stylesheets/mermaid.css">
+    
+    <script>__md_scope=new URL("../../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DTFCVJBMMS"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-DTFCVJBMMS');
+  </script>
+
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#post-quantum-cryptography-explained-what-changes-what-doesnt-and-what-to-do-now" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../../.." title="Gaz Light" class="md-header__button md-logo" aria-label="Gaz Light" data-md-component="logo">
+      
+  <img src="../../../../../assets/images/gaz-light-mark.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Gaz Light
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Post-Quantum Cryptography Explained: What Changes, What Doesn't, and What to Do Now
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../../.." title="Gaz Light" class="md-nav__button md-logo" aria-label="Gaz Light" data-md-component="logo">
+      
+  <img src="../../../../../assets/images/gaz-light-mark.png" alt="logo">
+
+    </a>
+    Gaz Light
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blog
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Blog
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Archive
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Archive
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../archive/2026/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Categories
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Categories
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/business/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Business
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/food-and-beverage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Food and Beverage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/infrastructure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Infrastructure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/mathematics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mathematics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/privacy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Privacy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/technology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-short-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The short version
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-what-cryptography-does-today" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. What cryptography does today
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. What cryptography does today">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#confidentiality-encryption" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Confidentiality: encryption
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#integrity-hashes-and-message-authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Integrity: hashes and message authentication
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authentication-and-public-key-cryptography" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authentication and public-key cryptography
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-exchange-how-a-connection-gets-a-secret" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key exchange: how a connection gets a secret
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#digital-signatures-proof-of-origin-and-integrity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Digital signatures: proof of origin and integrity
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-which-current-cryptography-is-threatened" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Which current cryptography is threatened?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Which current cryptography is threatened?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-grovers-algorithm-doesand-does-not-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Grover's algorithm does—and does not do
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-what-a-quantum-computer-isand-is-not" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. What a quantum computer is—and is not
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. What a quantum computer is—and is not">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ai-assisted-cryptanalysis-a-second-reason-to-build-for-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI-assisted cryptanalysis: a second reason to build for change
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-what-post-quantum-cryptography-means" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. What "post-quantum cryptography" means
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-the-first-nist-post-quantum-standards" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. The first NIST post-quantum standards
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. The first NIST post-quantum standards">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ml-kem-establishing-a-shared-secret" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ML-KEM: establishing a shared secret
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ml-dsa-general-purpose-digital-signatures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ML-DSA: general-purpose digital signatures
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#slh-dsa-signatures-built-from-hash-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SLH-DSA: signatures built from hash functions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hqc-and-other-algorithms-still-being-standardized" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HQC and other algorithms still being standardized
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-harvest-now-decrypt-later" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. "Harvest now, decrypt later"
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. &#34;Harvest now, decrypt later&#34;">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-concrete-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A concrete example
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-different-signature-risk-trust-now-forge-later" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A different signature risk: "trust now, forge later"
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-what-changes-during-a-pqc-migration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. What changes during a PQC migration?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. What changes during a PQC migration?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-early-deployments-look-like" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What early deployments look like
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-establishment-and-secure-connections" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key establishment and secure connections
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#signatures-certificates-and-trust-chains" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Signatures, certificates, and trust chains
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hardware-and-long-lived-devices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hardware and long-lived devices
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-a-practical-migration-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. A practical migration plan
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. A practical migration plan">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-developer-focused-perspective" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A developer-focused perspective
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-what-individuals-and-small-teams-can-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. What individuals and small teams can do
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-common-misconceptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Common misconceptions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-bottom-line" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The bottom line
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources-and-further-reading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources and further reading
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sources and further reading">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#standards-and-current-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Standards and current status
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#independent-guidance-standards-and-research" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Independent guidance, standards, and research
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#enterprise-and-implementation-perspectives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Enterprise and implementation perspectives
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+  <div class="md-content md-content--post" data-md-component="content">
+    <div class="md-sidebar md-sidebar--post" data-md-component="sidebar" data-md-type="navigation">
+      <div class="md-sidebar__scrollwrap">
+        <div class="md-sidebar__inner md-post">
+          <nav class="md-nav md-nav--primary">
+            <div class="md-post__back">
+              <div class="md-nav__title md-nav__container">
+                <a href="../../../../" class="md-nav__link">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+                  <span class="md-ellipsis">
+                    Back to index
+                  </span>
+                </a>
+              </div>
+            </div>
+            
+            <ul class="md-post__meta md-nav__list">
+              <li class="md-nav__item md-nav__item--section">
+                <div class="md-post__title">
+                  <span class="md-ellipsis">
+                    Metadata
+                  </span>
+                </div>
+                <nav class="md-nav">
+                  <ul class="md-nav__list">
+                    <li class="md-nav__item">
+                      <div class="md-nav__link">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 19H5V8h14m-3-7v2H8V1H6v2H5c-1.11 0-2 .89-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-1V1m-1 11h-5v5h5z"/></svg>
+                        <time datetime="2026-12-26 00:00:00+00:00" class="md-ellipsis">December 26, 2026</time>
+                      </div>
+                    </li>
+                    
+                    
+                      <li class="md-nav__item">
+                        <div class="md-nav__link">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 3v15h3V3zm3 2 4 13 3-1-4-13zM5 5v13h3V5zM3 19v2h18v-2z"/></svg>
+                          <span class="md-ellipsis">
+                            in
+                            
+                              <a href="../../../../category/technology/">Technology</a>, 
+                              <a href="../../../../category/security/">Security</a></span>
+                        </div>
+                      </li>
+                    
+                    
+                      
+                      <li class="md-nav__item">
+                        <div class="md-nav__link">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20a8 8 0 0 0 8-8 8 8 0 0 0-8-8 8 8 0 0 0-8 8 8 8 0 0 0 8 8m0-18a10 10 0 0 1 10 10 10 10 0 0 1-10 10C6.47 22 2 17.5 2 12A10 10 0 0 1 12 2m.5 5v5.25l4.5 2.67-.75 1.23L11 13V7z"/></svg>
+                          <span class="md-ellipsis">
+                            
+                              25 min read
+                            
+                          </span>
+                        </div>
+                      </li>
+                    
+                  </ul>
+                </nav>
+              </li>
+            </ul>
+            
+          </nav>
+          
+        </div>
+      </div>
+    </div>
+    <article class="md-content__inner md-typeset">
+      
+        
+  
+
+
+  <nav class="md-tags" >
+    
+      
+      
+      
+      
+        <span class="md-tag">Cryptography</span>
+      
+    
+      
+      
+      
+      
+        <span class="md-tag">Cybersecurity</span>
+      
+    
+      
+      
+      
+      
+        <span class="md-tag">NIST</span>
+      
+    
+      
+      
+      
+      
+        <span class="md-tag">Quantum Computing</span>
+      
+    
+  </nav>
+
+
+
+<h1 id="post-quantum-cryptography-explained-what-changes-what-doesnt-and-what-to-do-now">Post-Quantum Cryptography Explained: What Changes, What Doesn't, and What to Do Now</h1>
+<p>Cryptography is the quiet machinery behind private messages, online banking, software updates, digital identity, and secure websites. Most of it works so well that we rarely notice it. But a sufficiently capable quantum computer could undermine some of the public-key mathematics that today's systems rely on.</p>
+<p>That does <strong>not</strong> mean a quantum computer can instantly read every encrypted file or break every password. It means that a particular class of quantum algorithms could eventually break widely used public-key systems, while other cryptographic tools would be affected differently. Replacing cryptography is also a long engineering project: algorithms live in browsers, phones, certificates, VPNs, hardware, backups, and devices that may be difficult to update.</p>
+<p>The replacement family is called <strong>post-quantum cryptography</strong> (PQC). In 2024, the U.S. National Institute of Standards and Technology (NIST) finalized three PQC standards. NIST's October 2026 transition report now sets out how to move away from quantum-vulnerable algorithms, with its standards transition extending to 2035 and high-risk systems moving sooner. The practical lesson is simple: learn what is exposed and prepare to migrate; don't wait for a dramatic quantum-computer announcement.</p>
+<p><img alt="Original infographic contrasting classical and post-quantum key establishment, showing that both derive symmetric keys for bulk data while digital signatures separately establish authenticity." src="../../../../../assets/images/post-quantum/pqc-architecture.svg" /></p>
+<p><em>Original illustration by Gaz Light. Algorithm roles are based on <a href="https://csrc.nist.gov/pubs/fips/203/final">NIST FIPS 203</a>, <a href="https://csrc.nist.gov/pubs/fips/204/final">FIPS 204</a>, and <a href="https://csrc.nist.gov/pubs/fips/205/final">FIPS 205</a>; see also the <a href="https://www.paloaltonetworks.com/cyberpedia/what-is-post-quantum-cryptography-pqc">Palo Alto Networks overview</a> and <a href="https://www.blackberry.com/en/secure-communications/insights/glossary/post-quantum-cryptography">BlackBerry's PQC guide</a>.</em></p>
+<h2 id="the-short-version">The short version</h2>
+<ul>
+<li><strong>Today's public-key cryptography</strong> commonly uses RSA, elliptic-curve cryptography (ECC), and Diffie–Hellman key exchange. A large, fault-tolerant quantum computer running Shor's algorithm could break the mathematical problems on which these depend.</li>
+<li><strong>Today's symmetric cryptography</strong>—such as AES—and cryptographic hash functions are not broken in the same way. Grover's algorithm offers a theoretical quadratic speedup for certain searches, so key sizes and security margins matter; it does not make all symmetric encryption useless.</li>
+<li><strong>Post-quantum cryptography is ordinary software cryptography</strong>, designed to resist attacks by both classical and quantum computers. It does not require a quantum computer.</li>
+<li>NIST's first finalized PQC standards are <strong>ML-KEM</strong> for establishing shared secrets, <strong>ML-DSA</strong> for digital signatures, and <strong>SLH-DSA</strong> for digital signatures based on hash functions.</li>
+<li><strong>Key establishment is not bulk-data encryption.</strong> A KEM helps two parties agree on a secret; symmetric encryption then protects the conversation.</li>
+<li>The threat date is unknown. However, encrypted data can be collected now and decrypted later, and cryptographic migrations can take years.</li>
+</ul>
+<h2 id="1-what-cryptography-does-today">1. What cryptography does today</h2>
+<p>Cryptography is a set of techniques for protecting information and proving who created or changed it. It is not one algorithm and "encryption" is not a synonym for all of it. A secure application usually combines several cryptographic tools, each with a different job.</p>
+<h3 id="confidentiality-encryption">Confidentiality: encryption</h3>
+<p>Encryption transforms readable <strong>plaintext</strong> into unreadable <strong>ciphertext</strong> using an algorithm and a key. Someone with the correct decryption key can recover the plaintext.</p>
+<p>In modern applications, the data itself is usually protected with <strong>symmetric-key encryption</strong>. The same secret key (or closely related keys) is used to encrypt and decrypt. Symmetric algorithms such as <strong>AES</strong> and <strong>ChaCha20</strong> are fast enough to protect large amounts of traffic and stored data.</p>
+<p>Encryption alone may not reveal whether ciphertext was changed. For that, systems commonly use <strong>authenticated encryption</strong>, which combines confidentiality with an integrity check. Examples include AES-GCM and ChaCha20-Poly1305. A receiver should reject a message if its authentication check fails.</p>
+<h3 id="integrity-hashes-and-message-authentication">Integrity: hashes and message authentication</h3>
+<p>A <strong>cryptographic hash function</strong> maps data of any length to a fixed-size digest. A good hash is designed to make it infeasible to find a different input with the same digest or to recover an input from its digest. Hashes help detect changes and are building blocks in signatures, password storage, and many protocols.</p>
+<p>A hash on its own does not prove who made the data: anyone can calculate a hash. A <strong>message authentication code (MAC)</strong>, such as HMAC, uses a shared secret so that parties who know the secret can authenticate messages to one another.</p>
+<h3 id="authentication-and-public-key-cryptography">Authentication and public-key cryptography</h3>
+<p><strong>Public-key cryptography</strong> uses a mathematically linked key pair:</p>
+<ul>
+<li>The <strong>public key</strong> can be shared.</li>
+<li>The <strong>private key</strong> must be kept secret.</li>
+</ul>
+<p>Different public-key algorithms use that key pair for different purposes. Some establish a shared secret; others create digital signatures. A public key is not automatically trustworthy just because it is public. A <strong>public-key infrastructure (PKI)</strong>—including certificates, certificate authorities, trust stores, and validation rules—binds public keys to identities such as websites, people, or devices.</p>
+<h3 id="key-exchange-how-a-connection-gets-a-secret">Key exchange: how a connection gets a secret</h3>
+<p>Two parties need a shared secret before they can use fast symmetric encryption, but they may be communicating over a network that an attacker can observe. A <strong>key exchange</strong> lets them establish a shared secret without sending that secret in the clear.</p>
+<p>Traditional systems use mechanisms such as finite-field Diffie–Hellman or elliptic-curve Diffie–Hellman (ECDH). A newer way to describe the same general job is a <strong>key-encapsulation mechanism</strong>, or <strong>KEM</strong>:</p>
+<ol>
+<li>A recipient creates a public/private key pair.</li>
+<li>A sender uses the public key to create an <strong>encapsulation</strong> (a small ciphertext) and a shared secret.</li>
+<li>The recipient uses the private key to <strong>decapsulate</strong> and derive the same shared secret.</li>
+<li>Both sides feed the secret into a key-derivation function, then use the resulting symmetric keys for authenticated encryption.</li>
+</ol>
+<p>The KEM does not encrypt the entire conversation. It establishes keying material; symmetric encryption protects the actual data. NIST's <a href="https://csrc.nist.gov/pubs/sp/800/227/final">SP 800-227</a> explains KEM properties and secure use.</p>
+<h3 id="digital-signatures-proof-of-origin-and-integrity">Digital signatures: proof of origin and integrity</h3>
+<p>A <strong>digital signature</strong> is created with a private signing key and checked with the matching public key. A valid signature provides evidence that:</p>
+<ul>
+<li>the signed data has not changed since it was signed; and</li>
+<li>the signature was created by someone who controls the corresponding private key.</li>
+</ul>
+<p>Signatures are used for website certificates, software updates, application packages, firmware, documents, and identity systems. They do not hide the signed data. Encryption and signatures solve different problems, even when a protocol uses both.</p>
+<h2 id="2-which-current-cryptography-is-threatened">2. Which current cryptography is threatened?</h2>
+<p>The important distinction is not simply "old cryptography versus new cryptography." Quantum algorithms have different effects on different mathematical problems.</p>
+<p><img alt="Original illustration comparing symmetric encryption with classical public-key cryptography, and showing why Grover's and Shor's algorithms pose different risks." src="../../../../../assets/images/post-quantum/symmetric-vs-public-key.svg" /></p>
+<p><em>Original illustration by Gaz Light. The quantum-search effects are described in <a href="https://arxiv.org/abs/quant-ph/9605043">Grover's original paper</a> and <a href="https://arxiv.org/abs/quant-ph/9508027">Shor's original paper</a>; PQC algorithm roles are specified in NIST <a href="https://csrc.nist.gov/pubs/fips/203/final">FIPS 203</a>, <a href="https://csrc.nist.gov/pubs/fips/204/final">FIPS 204</a>, and <a href="https://csrc.nist.gov/pubs/fips/205/final">FIPS 205</a>.</em></p>
+<p>The picture's contrast is a useful first explanation, but "quantum-safe" is not an absolute yes/no label. <strong>Symmetric encryption</strong> such as AES uses the same secret key at both ends and protects the bulk data. Grover's algorithm could speed up generic key search quadratically, so key size and security margins still matter; it does not break AES in the way Shor's algorithm threatens RSA and elliptic-curve cryptography (ECC).</p>
+<p><strong>Public-key cryptography</strong> uses related public and private keys, but it covers different jobs: Diffie–Hellman and ECDH establish shared secrets, RSA can be used for key transport or signatures, and signature algorithms authenticate data rather than encrypt it. In a typical secure connection, public-key mechanisms help establish keys or authenticate peers, then symmetric encryption protects the traffic. Shor threatens classical RSA and discrete-log-based schemes such as ECC; post-quantum replacements are selected by job, not as one new cipher for all data.</p>
+<table>
+<thead>
+<tr>
+<th>Today's cryptographic job</th>
+<th>Common examples</th>
+<th>Quantum concern</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Public-key key establishment</td>
+<td>RSA key transport, Diffie–Hellman, ECDH</td>
+<td>Shor's algorithm could recover private-key information from public values if a sufficiently capable fault-tolerant quantum computer exists.</td>
+</tr>
+<tr>
+<td>Public-key signatures</td>
+<td>RSA signatures, ECDSA, EdDSA</td>
+<td>Shor's algorithm could undermine the factoring or discrete-logarithm assumptions behind these schemes.</td>
+</tr>
+<tr>
+<td>Symmetric encryption</td>
+<td>AES, ChaCha20</td>
+<td>Grover's algorithm gives a theoretical quadratic search speedup; it does not provide the same kind of break as Shor's algorithm.</td>
+</tr>
+<tr>
+<td>Hash functions</td>
+<td>SHA-2, SHA-3</td>
+<td>Quantum search can reduce some security margins, but hashes are not simply "broken" by Shor's algorithm. Output size and application matter.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>RSA</strong> depends on the difficulty of factoring a large composite number. <strong>Diffie–Hellman</strong> and ECC schemes depend on discrete-logarithm problems in their respective groups. Classical computers have no known practical way to solve these problems at properly chosen sizes. <strong>Shor's algorithm</strong>, if run on a large enough error-corrected quantum computer, solves factoring and discrete logarithms efficiently enough to threaten these schemes. Peter Shor's original paper showed polynomial-time quantum algorithms for both problems; it is the mathematical reason cryptographers take the threat seriously, not evidence that today's quantum machines can run the attack at useful scale.</p>
+<p>That would affect more than secret messages. If an attacker could forge a certificate or software signature, they might impersonate a service or make malicious software appear trusted. This is why PQC migration must include both <strong>key establishment and digital signatures</strong>.</p>
+<h3 id="what-grovers-algorithm-doesand-does-not-do">What Grover's algorithm does—and does not do</h3>
+<p>Grover's algorithm can speed up an unstructured search from roughly <span class="arithmatex">\(N\)</span> trials to roughly <span class="arithmatex">\(\sqrt{N}\)</span> quantum operations. Lov Grover's original database-search paper established this quadratic speedup. As a useful intuition, that can reduce the effective brute-force security of a symmetric key, but it is not an instant universal key-breaker. A larger key can provide additional margin; AES-256 is often discussed in this context.</p>
+<p>The details depend on the algorithm, implementation, quantum hardware, and cost model. It is inaccurate to say either "quantum computers break all encryption" or "symmetric cryptography is completely unaffected." The practical impact is different from Shor's impact on RSA and ECC, and NIST's transition plan focuses particularly on quantum-vulnerable public-key algorithms.</p>
+<h2 id="3-what-a-quantum-computer-isand-is-not">3. What a quantum computer is—and is not</h2>
+<p>A conventional computer stores information in <strong>bits</strong>, represented as 0 or 1. A quantum computer uses <strong>qubits</strong>, which follow quantum-mechanical rules. A qubit can be in a superposition of states; entanglement can correlate multiple qubits; and quantum algorithms use interference to amplify some outcomes and cancel others.</p>
+<p>This is not the same as trying every answer in parallel and reading all results at once. Measurement returns a limited result. A quantum algorithm has to be carefully designed so that the correct answer becomes more likely to appear.</p>
+<p>Quantum computers may be useful for scientific simulation and other specialized problems. They are not automatically faster for every task, and a device capable of breaking deployed cryptography would need to be large, reliable, error-corrected, and capable of sustaining the necessary computations. Building such a <strong>cryptographically relevant quantum computer</strong> remains a major engineering challenge. No one can give a dependable date for when—or whether—a machine with the required capability will arrive. The UK's National Cyber Security Centre likewise distinguishes today's small, noisy devices from a cryptographically relevant machine and says its arrival cannot be predicted with confidence.</p>
+<p>The uncertainty about timing is not a reason to ignore the issue. NIST notes that the migration from a standard to broad deployment can take many years, while the data being protected may need to remain confidential for decades.</p>
+<h3 id="ai-assisted-cryptanalysis-a-second-reason-to-build-for-change">AI-assisted cryptanalysis: a second reason to build for change</h3>
+<p>Quantum computing is not the only reason to make cryptography easier to update. In November 2026, Anthropic researchers reported new mathematical results about attacks on some structured-lattice problems. The Cryptography Incident Review Group's initial assessment described the result as theoretically significant, but estimated that applying it to today's ML-KEM and ML-DSA parameter sets would still require vastly more computation than known attacks—far beyond practical reach. It is <strong>not</strong> evidence that current NIST standards have been broken.</p>
+<p>The broader lesson is not that AI can instantly crack encryption. AI-assisted research may help people explore mathematical attacks or find implementation flaws; every claim still needs independent cryptographic analysis, and a theoretical speedup is not the same as a feasible attack. The incident review group's advice was to continue migration, support multiple mathematical approaches, and make systems replaceable if research changes the risk assessment.</p>
+<p>The linked December 2026 <a href="https://qramm.org/learn/living-in-a-post-quantum-world.html">QRAMM explainer</a> also describes a recent U.S. advisory as a call to accelerate work already underway, not as the announcement of a newly broken standard or a new algorithm. That is a useful distinction: urgency can increase even when today's deployed systems have not suddenly become breakable.</p>
+<h2 id="4-what-post-quantum-cryptography-means">4. What "post-quantum cryptography" means</h2>
+<p><strong>Post-quantum cryptography (PQC)</strong> means cryptographic algorithms intended to run on ordinary computers while resisting known attacks from both ordinary and quantum computers. The algorithms use mathematical problems other than the factoring and discrete-logarithm problems threatened by Shor's algorithm.</p>
+<p>PQC is also called <strong>quantum-resistant</strong> or, less precisely, <strong>quantum-safe</strong> cryptography. Those terms do not mean a mathematical proof that no future attack can ever succeed. Security estimates depend on current cryptanalysis, chosen parameters, implementation quality, and future research.</p>
+<p>PQC is <strong>not quantum cryptography</strong>. In particular, it is not the same as <strong>quantum key distribution (QKD)</strong>, which uses quantum states and specialized communication equipment to distribute keys. PQC is software-friendly and can be integrated into conventional networks and devices, although it can require larger keys, signatures, or protocol messages than older algorithms.</p>
+<h2 id="5-the-first-nist-post-quantum-standards">5. The first NIST post-quantum standards</h2>
+<p>After a public, multi-year evaluation of candidate algorithms, NIST finalized three standards on August 13, 2024. They are designed for different jobs—not interchangeable replacements for every crypto primitive.</p>
+<h3 id="ml-kem-establishing-a-shared-secret">ML-KEM: establishing a shared secret</h3>
+<p><strong>ML-KEM</strong> (Module-Lattice-Based Key-Encapsulation Mechanism), specified in <a href="https://csrc.nist.gov/pubs/fips/203/final">FIPS 203</a>, is NIST's primary standardized PQC mechanism for establishing shared secrets. It was previously known as <strong>CRYSTALS-Kyber</strong>.</p>
+<p>Its security is related to the difficulty of <strong>Module Learning With Errors (Module-LWE)</strong>. In simplified terms, a system of equations is made hard to solve by adding carefully chosen small errors; the module-lattice structure makes the construction efficient while retaining a difficult underlying problem. The official standard defines three parameter sets: ML-KEM-512, ML-KEM-768, and ML-KEM-1024. Higher parameter sets trade more resources and larger data for higher security strength.</p>
+<p>In a network connection, ML-KEM can replace or supplement a classical public-key key-establishment step. The resulting shared secret still feeds a key-derivation function and symmetric authenticated encryption.</p>
+<h3 id="ml-dsa-general-purpose-digital-signatures">ML-DSA: general-purpose digital signatures</h3>
+<p><strong>ML-DSA</strong> (Module-Lattice-Based Digital Signature Algorithm), specified in <a href="https://csrc.nist.gov/pubs/fips/204/final">FIPS 204</a>, is NIST's primary standardized post-quantum signature algorithm. It was previously known as <strong>CRYSTALS-Dilithium</strong>.</p>
+<p>ML-DSA uses module-lattice mathematics and is intended for digital signatures such as software signing, certificates, and authentication. A verifier checks a signature with a public key; the private signing key remains with the signer. Because PQC signatures and public keys can be larger than familiar RSA or elliptic-curve versions, systems must account for certificate sizes, network messages, storage, and constrained devices.</p>
+<h3 id="slh-dsa-signatures-built-from-hash-functions">SLH-DSA: signatures built from hash functions</h3>
+<p><strong>SLH-DSA</strong> (Stateless Hash-Based Digital Signature Algorithm), specified in <a href="https://csrc.nist.gov/pubs/fips/205/final">FIPS 205</a>, is based on SPHINCS+. Instead of relying on lattice problems, it relies on the security of cryptographic hash functions.</p>
+<p>This difference is valuable: a portfolio with more than one mathematical foundation can reduce dependence on a single assumption. The trade-off is that SLH-DSA signatures are comparatively large and signing can be slower than with ML-DSA. That makes it a useful alternative for situations where its performance profile is acceptable, not necessarily the best choice for every high-volume signature.</p>
+<h3 id="hqc-and-other-algorithms-still-being-standardized">HQC and other algorithms still being standardized</h3>
+<p>PQC standards continue to evolve. NIST selected <strong>HQC</strong>, a code-based KEM with a different mathematical foundation from ML-KEM, as a backup general-encryption algorithm in 2025. As of the NIST project status checked for this article, HQC is still listed as undergoing standardization rather than as a finalized FIPS. NIST's announcement anticipated a final standard in 2027.</p>
+<p>NIST's project also lists the <strong>FALCON</strong> signature algorithm for ongoing standardization. A selected algorithm or a draft is not automatically a finalized standard or a production-ready implementation. Organizations should follow current NIST publications and applicable protocol guidance rather than deploying an algorithm just because it appears in a research or selection announcement.</p>
+<p>The wider research landscape includes other mathematical families, including multivariate and isogeny-based proposals. As the <a href="https://www.paloaltonetworks.com/cyberpedia/what-is-post-quantum-cryptography-pqc">Palo Alto Networks overview</a> illustrates, these families are not equally mature and not every candidate has survived cryptanalysis. A family name alone is not a security endorsement: evaluate the specific scheme, its current status, and the standards and protocol guidance behind it.</p>
+<h2 id="6-harvest-now-decrypt-later">6. "Harvest now, decrypt later"</h2>
+<p>An attacker does not need a quantum computer today to create a future confidentiality problem. They can copy encrypted traffic or stored data now, keep it, and attempt to decrypt it later if a capable quantum computer becomes available. This is called <strong>harvest now, decrypt later</strong> (sometimes <strong>store now, decrypt later</strong>). The UK's National Cyber Security Centre describes this as a present-day risk for organizations whose data needs long-term protection: the collection happens now; the hoped-for quantum decryption happens later.</p>
+<h3 id="a-concrete-example">A concrete example</h3>
+<p>Imagine an attacker records an encrypted connection today. The application uses a conventional Diffie–Hellman or ECDH key exchange to derive a temporary session key, then AES to encrypt the data. The attacker cannot read the traffic now, so they store the ciphertext and the public handshake data. If a future quantum computer can solve the key-exchange math, the attacker may be able to reconstruct the session secret from that recorded public data and decrypt the old session.</p>
+<p>The simplified sequence below shows why the handshake matters: bulk traffic is protected by symmetric encryption, but the public key-exchange data can be recorded alongside it.</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant C as Client
+    participant S as Server
+    participant A as Passive recorder
+    C-&gt;&gt;S: Classical ECDH public share
+    A--&gt;&gt;A: Save handshake data
+    S-&gt;&gt;C: ECDH public share
+    C-&gt;&gt;S: Application data encrypted with AES
+    A--&gt;&gt;A: Save encrypted traffic
+    Note over A: A future quantum computer could target the recorded ECDH exchange</code></pre>
+<p>With a correctly designed hybrid exchange, the peers also establish a post-quantum secret and combine it with the classical secret according to the protocol. That is intended to protect the derived session key as long as the post-quantum component remains secure; it does not make endpoints, signatures, or every part of the connection post-quantum.</p>
+<p>This illustrates two important limits:</p>
+<ul>
+<li><strong>PQC key establishment is the immediate defense for future confidentiality.</strong> A properly designed post-quantum or hybrid key exchange aims to prevent a later quantum attacker from deriving the session secret from a recorded handshake.</li>
+<li><strong>PQC does not fix everything else.</strong> It cannot recover information already exposed at an endpoint, protect a weak password, or compensate for stolen keys, malware, or bad access controls. It also does not mean every encrypted file is automatically vulnerable: the risk depends on how its encryption key was established and protected.</li>
+</ul>
+<p>The risk depends on two time horizons:</p>
+<ol>
+<li><strong>How long must this information remain secret?</strong> Health records, personal identity data, intellectual property, government information, and long-lived credentials may retain value for years.</li>
+<li><strong>How long will it take to migrate the system protecting it?</strong> Large infrastructure, vendor-dependent systems, embedded devices, and regulated environments can take years to change.</li>
+</ol>
+<p>Suryanshu Goswami's accessible overview makes the same risk-ranking idea concrete with financial-services and pharmaceutical examples: compare the data's confidentiality lifetime with the system's development and migration cycle. Published in November 2023, it predates NIST's finalized PQC standards; its quantum-timeline forecasts and pre-standardization algorithm descriptions are historical context, not current guidance.</p>
+<p>If secrecy must last longer than the expected migration window, the organization should assess exposure now. This does not mean every intercepted encrypted session can be decrypted tomorrow; it means confidentiality has a deadline that may be longer than the life of the current algorithm. NCSC notes that the threat is especially relevant to high-value information because collecting and storing large quantities of data has a cost; attackers are likely to prioritize information valuable enough to justify that cost.</p>
+<p>Signatures have a different time profile: an attacker generally cannot collect a signature today and decrypt it later. The future concern is that a powerful quantum computer could enable forgery of signatures based on vulnerable public-key mathematics, so long-lived trust chains, firmware, archives, and code-signing systems also need transition planning.</p>
+<h3 id="a-different-signature-risk-trust-now-forge-later">A different signature risk: "trust now, forge later"</h3>
+<p>This phrase describes a different clock from harvest-now-decrypt-later. An attacker generally cannot collect a classical signature today and wait for a quantum computer to reveal the signed message. Instead, once a signature scheme is practically forgeable, the attacker may be able to create a <strong>new</strong> counterfeit certificate, software update, device identity, or document that a system mistakenly trusts.</p>
+<p>That matters before such a machine exists because certificate roots, firmware verification, and signing infrastructure take time to replace. Unexpected cryptanalytic advances could also shorten the response window. The practical takeaway is to migrate signatures and trust infrastructure as part of the PQC program—not to treat them as an optional phase that can be ignored indefinitely. Encryption and signatures protect different things, so their migration progress should be tracked separately.</p>
+<h2 id="7-what-changes-during-a-pqc-migration">7. What changes during a PQC migration?</h2>
+<p>Changing an algorithm can affect every layer of a system. The mathematical primitive is only one piece; protocols, certificates, hardware, and operational processes must all support it.</p>
+<h3 id="what-early-deployments-look-like">What early deployments look like</h3>
+<p>Post-quantum support is already appearing in products, but it is not a single on/off switch for an entire company or device. A product may protect key establishment while continuing to use classical signatures for certificates or account identity.</p>
+<table>
+<thead>
+<tr>
+<th>Example</th>
+<th>What the provider documents</th>
+<th>What that does—and does not—tell you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Signal</strong></td>
+<td>Its <a href="https://signal.org/blog/pqxdh/">PQXDH protocol</a> adds a post-quantum mechanism to initial key establishment.</td>
+<td>It is an example of protecting the setup of a conversation; it does not mean every signature or every system around messaging has migrated.</td>
+</tr>
+<tr>
+<td><strong>Apple iMessage</strong></td>
+<td>Apple's <a href="https://security.apple.com/blog/imessage-pq3/">PQ3 design</a> uses post-quantum mechanisms for initial key establishment and ongoing rekeying.</td>
+<td>This illustrates that secure messaging can evolve beyond the first handshake, but product claims apply to the specified service and supported versions.</td>
+</tr>
+<tr>
+<td><strong>Cloudflare's network</strong></td>
+<td>Cloudflare reports post-quantum encryption for connections to its own edge, while noting that certificate-based authentication still needs a separate post-quantum transition.</td>
+<td>This is provider-specific deployment progress, not a measurement of the whole Internet—and it demonstrates why encryption and authentication need separate tracking.</td>
+</tr>
+</tbody>
+</table>
+<p>These are examples of deployments described by their providers, not endorsements or substitutes for checking current product documentation. The broader pattern is what matters: key establishment is moving faster than public-key signatures and certificates, and organizations need to assess each layer independently.</p>
+<div class="admonition note">
+<p class="admonition-title">A deployment statistic, not an Internet-wide rate</p>
+<p>Cloudflare reported that <strong>73% of human-generated connections to its own network</strong> used post-quantum encryption. This is Cloudflare's provider-specific telemetry, not a measurement of all Internet traffic; the same update noted that certificate authentication still required a separate PQ transition. <a href="https://blog.cloudflare.com/project-quantum-leap/">Cloudflare's report</a></p>
+</div>
+<h3 id="key-establishment-and-secure-connections">Key establishment and secure connections</h3>
+<p>Web browsers, servers, VPNs, messaging apps, and cloud services use key establishment to start encrypted sessions. For example, <a href="https://datatracker.ietf.org/doc/html/rfc8446">TLS 1.3</a>, the IETF standard used to secure many Internet connections, uses a handshake to negotiate cryptographic parameters and establish traffic keys. A PQC-capable connection has to negotiate compatible algorithms, exchange the required public keys and encapsulations, and reject invalid or downgraded negotiation. Larger handshake messages can expose issues with packet sizes, middleboxes, latency, or constrained networks.</p>
+<p>For scale, a raw X25519 public share is <strong>32 bytes</strong>. ML-KEM-768 uses a <strong>1,184-byte encapsulation key</strong> and produces a <strong>1,088-byte ciphertext</strong>. In a hybrid exchange these components travel alongside the X25519 share, so the raw key-exchange material is about 1,216 bytes from client to server and 1,120 bytes in the response, before protocol framing, certificates, and other handshake fields. These are primitive sizes—not total TLS message sizes—but they help explain why real-network testing matters.</p>
+<table>
+<thead>
+<tr>
+<th>Raw key-exchange component</th>
+<th style="text-align: right;">Size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X25519 public share</td>
+<td style="text-align: right;">32 bytes</td>
+</tr>
+<tr>
+<td>ML-KEM-768 encapsulation key</td>
+<td style="text-align: right;">1,184 bytes</td>
+</tr>
+<tr>
+<td>ML-KEM-768 ciphertext</td>
+<td style="text-align: right;">1,088 bytes</td>
+</tr>
+<tr>
+<td>Hybrid client contribution (X25519 + ML-KEM key)</td>
+<td style="text-align: right;">about 1,216 bytes</td>
+</tr>
+<tr>
+<td>Hybrid server response (X25519 + ML-KEM ciphertext)</td>
+<td style="text-align: right;">about 1,120 bytes</td>
+</tr>
+</tbody>
+</table>
+<p>The ML-KEM values are specified in <a href="https://csrc.nist.gov/pubs/fips/203/final">NIST FIPS 203</a>; X25519's 32-byte value is specified in <a href="https://datatracker.ietf.org/doc/html/rfc7748">RFC 7748</a>. Exact wire encodings vary by protocol.</p>
+<p>Some deployments use <strong>hybrid key establishment</strong> during transition. A hybrid combines a classical key agreement with a PQC mechanism, then derives a session key from both contributions. The intended benefit is that the connection remains protected if at least one component remains secure. Cloudflare's early deployment account describes both the rationale for hybrid key agreement and practical compatibility problems caused by larger handshake messages and middleboxes. Hybridization is not a magic checkbox: protocol design must specify how the secrets are combined, prevent downgrade attacks, and be reviewed against the relevant standards.</p>
+<h3 id="signatures-certificates-and-trust-chains">Signatures, certificates, and trust chains</h3>
+<p>Replacing RSA or ECDSA signatures touches public keys, certificates, certificate authorities, trust stores, code signing, identity systems, and verification software. PQC public keys and signatures can be larger, so a certificate chain that once fit comfortably in a connection may need more bandwidth or storage.</p>
+<p>Some systems will need <strong>dual signatures</strong> or temporary parallel trust paths so old and new clients can interoperate. This adds complexity and must have an end date: keeping a vulnerable legacy algorithm indefinitely can defeat the migration.</p>
+<h3 id="hardware-and-long-lived-devices">Hardware and long-lived devices</h3>
+<p>Smart cards, secure elements, routers, industrial controllers, vehicles, medical equipment, satellites, and IoT devices may have limited memory, compute, bandwidth, or update paths. A device that cannot be updated could remain a weak link even after its servers have migrated.</p>
+<p>This is why hardware refresh cycles and vendor roadmaps matter. For some equipment, the right migration plan may be a firmware update; for other equipment, it may require a gateway, network isolation, shorter data-retention windows, or eventual replacement.</p>
+<h2 id="8-a-practical-migration-plan">8. A practical migration plan</h2>
+<p>Organizations do not need to invent their own algorithms. They do need an accurate inventory, a risk order, and a way to change algorithms without rebuilding every application from scratch.</p>
+<p>This is also an ownership and procurement program, not just a cryptography upgrade. Assign service owners, agree how risk and exceptions will be governed, and ask vendors about PQC support and upgrade paths when buying or renewing systems.</p>
+<div class="admonition tip">
+<p class="admonition-title">Keep an actionable cryptography inventory</p>
+<p>A cryptographic bill of materials (CBOM) can make discovery useful after the initial scan. For each service or product, track where cryptography is used, its purpose and algorithm, implementation and protocol, key or certificate lifecycle, dependencies, owner, vendor support, and migration status. CBOM formats and coverage can vary; treat the inventory as a maintained planning tool, not proof that a system is quantum-safe.</p>
+</div>
+<p><img alt="Original six-stage PQC migration roadmap showing discovery, prioritization, preparation, piloting, deployment, and continuous monitoring." src="../../../../../assets/images/post-quantum/pqc-migration-roadmap.svg" /></p>
+<p><em>Original illustration by Gaz Light, synthesizing themes from <a href="https://www.hashicorp.com/en/blog/preparing-for-the-post-quantum-era-discover-and-prioritize-now">HashiCorp's discovery and prioritization guide</a>, <a href="https://sitic.org/post-quantum-security/">SITIC's migration program</a>, <a href="https://www.blackberry.com/en/secure-communications/insights/glossary/post-quantum-cryptography">BlackBerry's operational guidance</a>, <a href="https://www.fortinet.com/resources/cyberglossary/post-quantum-cryptography">Fortinet's enterprise overview</a>, and <a href="https://outshift.cisco.com/blog/quantum/post-quantum-cryptography-quantum-safe">Cisco Outshift's PQC primer</a>.</em></p>
+<ol>
+<li><strong>Discover cryptography.</strong> Inventory where public-key encryption, key exchange, signatures, certificates, TLS, SSH, VPNs, code signing, device identity, and cryptographic libraries are used. Include third-party services, hardware, backups, and supplier dependencies; look for overlooked certificates and legacy applications with hard-coded algorithms, not only the systems your team actively maintains.</li>
+<li><strong>Classify data by confidentiality lifetime.</strong> Identify information that must remain secret for many years, and prioritize systems that carry or store it. This is the main way to assess harvest-now-decrypt-later exposure.</li>
+<li><strong>Map dependencies and owners.</strong> Record the application, protocol, algorithm, key and certificate lifecycle, vendor support and roadmap, operational owner, update mechanism, and any validation or compliance requirements.</li>
+<li><strong>Make systems crypto-agile.</strong> Separate algorithms and parameters from application logic where possible. Build supported algorithm negotiation, key rotation, certificate replacement, versioning, and rollback into systems—without leaving insecure fallback paths.</li>
+<li><strong>Test in realistic environments.</strong> Measure handshake size, CPU and memory use, latency, battery impact, certificate-chain size, network fragmentation, hardware acceleration, and interoperability. Test both successful negotiation and rejection of weak or malformed inputs using vetted implementations and appropriate security testing.</li>
+<li><strong>Plan staged deployment.</strong> Start with pilots and high-risk data paths, upgrade both endpoints and their supporting infrastructure, and monitor negotiation success, latency, message sizes, and error rates across the fleet. Preserve rollback and incident-response plans, and coordinate with cloud, network, identity, hardware, and software suppliers.</li>
+<li><strong>Retire vulnerable paths deliberately.</strong> Track exceptions, set owners and deadlines, and remove obsolete algorithms from trust stores and configuration once the new path is reliable.</li>
+<li><strong>Track standards and implementation guidance.</strong> Use finalized standards and vetted library implementations. Revisit the plan as NIST, protocol standards bodies, regulators, and vendors publish updates.</li>
+</ol>
+<p>Penetration testing and Zero Trust controls can strengthen the surrounding security program, but they do not replace cryptographic inventory, standards-based algorithm selection, or a planned PQC migration. Okika et al. (2025) discuss these ideas together as complementary layers. Their paper describes itself as a review; its title's reference to penetration testing should not be read as experimental proof that conventional testing can establish resistance to future quantum attacks. Testing can find present-day implementation and configuration flaws, while PQC security depends on cryptanalysis, standards evaluation, and vetted implementations.</p>
+<p>NIST's <a href="https://csrc.nist.gov/pubs/ir/8547/final">IR 8547 transition report</a>, finalized in October 2026, describes its approach to transitioning from quantum-vulnerable algorithms to PQC. NIST's associated timeline targets deprecating and ultimately removing quantum-vulnerable algorithms from its standards by 2035, with high-risk systems transitioning sooner. This is a NIST standards transition plan; organizations should also check their own national rules, sector requirements, and contracts.</p>
+<p>The UK's <a href="https://www.ncsc.gov.uk/guidance/pqc-migration-timelines">National Cyber Security Centre migration guidance</a> sets a complementary set of planning milestones for UK organizations: define goals, discover cryptographic dependencies, and plan by 2028; complete early high-priority migration and refine the roadmap by 2031; and complete migration by 2035. These are UK guidance milestones, not universal legal deadlines, but they show why inventory and budgeting need to start well before the final cutover.</p>
+<pre class="mermaid"><code>flowchart LR
+    A["By 2028&lt;br/&gt;Set goals&lt;br/&gt;Discover cryptographic dependencies&lt;br/&gt;Build an initial plan"] --&gt; B["By 2031&lt;br/&gt;Complete priority migrations&lt;br/&gt;Refine the full roadmap"] --&gt; C["By 2035&lt;br/&gt;Complete migration"]</code></pre>
+<p><em>UK NCSC planning milestones; they are not universal regulatory deadlines.</em></p>
+<h3 id="a-developer-focused-perspective">A developer-focused perspective</h3>
+<p>In <a href="https://words.filippo.io/right-answers/">his October 2026 “(Post-Quantum) Cryptographic Right Answers”</a>, cryptographer Filippo Valsorda turns the migration into opinionated advice for developers. For key exchange, he recommends a maintained standard protocol using a hybrid such as X25519 with ML-KEM-768; for public-key signatures, he points to ML-DSA-44 where signatures are actually needed. His larger operational advice is to avoid inventing protocols, use maintained cryptographic libraries, and make updates practical. He also argues that capable AI tools can help find implementation bugs; model-assisted review is best treated as an extra layer, not a replacement for expert review, testing, and established security processes.</p>
+<p>These are an individual expert's implementation recommendations, not universal requirements from NIST or a substitute for compliance rules. His proposed 2029 completion horizon is likewise an urgency estimate, distinct from the NIST and UK NCSC milestones above. Algorithm choice and migration order still depend on the system, threat model, supported implementations, and applicable requirements.</p>
+<h2 id="9-what-individuals-and-small-teams-can-do">9. What individuals and small teams can do</h2>
+<p>Most people should not download a random "quantum-proof" app or change encryption settings by hand. Instead:</p>
+<ul>
+<li>Keep operating systems, browsers, routers, password managers, and messaging apps updated.</li>
+<li>Prefer services that publish a credible security roadmap and explain how they handle PQC migration.</li>
+<li>For organizations, ask cloud, VPN, identity, backup, device, and certificate vendors when they will support the finalized standards and how they will maintain interoperability.</li>
+<li>Keep backups and account recovery secure; PQC does not protect against phishing, stolen passwords, insecure endpoints, or poor access control.</li>
+<li>Avoid rolling your own cryptography. Use maintained libraries and standard protocols.</li>
+</ul>
+<p>For developers, the near-term task is often <strong>inventory and testing</strong>, not immediately changing an algorithm in production. A reliable migration depends on correct protocol support, validated implementations, secure key management, and a way to update every system that depends on the old cryptography.</p>
+<h2 id="10-common-misconceptions">10. Common misconceptions</h2>
+<p><strong>"Quantum computers can break every password."</strong>\
+No. Shor's algorithm targets particular public-key mathematical problems. Password guessing, symmetric encryption, and hash functions have different attack models. Weak passwords are already vulnerable to ordinary attacks.</p>
+<p><strong>"Post-quantum means it uses a quantum computer."</strong>\
+No. PQC algorithms run on conventional computers. They are designed to resist attacks from future quantum computers.</p>
+<p><strong>"If I use AES, I have nothing to worry about."</strong>\
+AES is not threatened in the same way as RSA or ECC, but secure systems use public-key cryptography for key establishment and signatures. Those surrounding components still need a plan.</p>
+<p><strong>"A KEM encrypts all of my data."</strong>\
+No. A KEM establishes a shared secret. A symmetric authenticated-encryption algorithm uses derived keys to protect the traffic or data.</p>
+<p><strong>"A hybrid connection is automatically quantum-safe."</strong>\
+Only if the hybrid protocol is designed and implemented correctly, both algorithm contributions are handled securely, and downgrade paths are controlled.</p>
+<p><strong>"There is a known date when today's cryptography will stop working."</strong>\
+No. The timing of a cryptographically relevant quantum computer is uncertain. Migration takes time, and the data's required secrecy lifetime may already make waiting risky.</p>
+<h2 id="the-bottom-line">The bottom line</h2>
+<p>Post-quantum cryptography is a planned migration of the cryptographic foundations that rely on public-key algorithms vulnerable to sufficiently capable quantum computers. It does not mean throwing away every cipher, turning the internet into a quantum network, or predicting the exact year a quantum attack becomes possible.</p>
+<p>The core concepts are manageable: public-key methods help establish secrets and prove identity; symmetric encryption protects the data; quantum algorithms threaten some of those mathematical foundations more than others; and PQC provides standardized replacements for key establishment and signatures. The hard part is finding every place those tools are used and changing it safely.</p>
+<p>The most useful first step is therefore not panic. It is an inventory, a view of how long sensitive data must remain protected, and a migration plan grounded in finalized standards.</p>
+<h2 id="sources-and-further-reading">Sources and further reading</h2>
+<p>The current standards and transition status below are from NIST. The remaining references add independent national guidance, Internet standards, original research, and deployment experience.</p>
+<h3 id="standards-and-current-status">Standards and current status</h3>
+<ul>
+<li><a href="https://csrc.nist.gov/projects/post-quantum-cryptography">NIST Post-Quantum Cryptography project: standards and migration status</a></li>
+<li><a href="https://csrc.nist.gov/pubs/fips/203/final">NIST FIPS 203: ML-KEM</a></li>
+<li><a href="https://csrc.nist.gov/pubs/fips/204/final">NIST FIPS 204: ML-DSA</a></li>
+<li><a href="https://csrc.nist.gov/pubs/fips/205/final">NIST FIPS 205: SLH-DSA</a></li>
+<li><a href="https://csrc.nist.gov/pubs/ir/8547/final">NIST IR 8547: Transition to Post-Quantum Cryptography Standards</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/227/final">NIST SP 800-227: Recommendations for Key-Encapsulation Mechanisms</a></li>
+<li><a href="https://www.nist.gov/cybersecurity-and-privacy/what-post-quantum-cryptography">NIST: What Is Post-Quantum Cryptography?</a></li>
+<li><a href="https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption">NIST: HQC selected as a backup post-quantum encryption algorithm</a></li>
+<li><a href="https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards">NIST: First three finalized PQC standards</a></li>
+</ul>
+<h3 id="independent-guidance-standards-and-research">Independent guidance, standards, and research</h3>
+<ul>
+<li><a href="https://www.ncsc.gov.uk/paper/preparing-for-quantum-safe-cryptography">UK National Cyber Security Centre: Preparing for Quantum-Safe Cryptography</a> — quantum threat, long-lived data, transition planning, and caution against deploying non-standardized algorithms.</li>
+<li><a href="https://www.ncsc.gov.uk/guidance/pqc-migration-timelines">UK National Cyber Security Centre: Timelines for migration to post-quantum cryptography</a> — UK milestones for discovery, prioritization, and completing migration.</li>
+<li><a href="https://www.etsi.org/deliver/etsi_tr/103600_103699/103619/01.01.01_60/tr_103619v010101p.pdf">ETSI TR 103 619: Migration strategies and recommendations to Quantum Safe schemes</a> — migration strategy from a telecommunications standards organization.</li>
+<li><a href="https://datatracker.ietf.org/doc/html/rfc8446">IETF RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3</a> — how a widely used secure-connection protocol negotiates cryptography and establishes traffic keys.</li>
+<li><a href="https://datatracker.ietf.org/doc/html/rfc7748">IETF RFC 7748: Elliptic Curves for Security</a> — specifies X25519, including its 32-byte public values.</li>
+<li><a href="https://arxiv.org/abs/quant-ph/9508027">Peter Shor: Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer</a> — original research behind the threat to RSA and discrete-log public-key systems.</li>
+<li><a href="https://arxiv.org/abs/quant-ph/9605043">Lov Grover: A Fast Quantum Mechanical Algorithm for Database Search</a> — original research on the quadratic search speedup.</li>
+<li><a href="https://cirg.org/statements/1/">Cryptography Incident Review Group: Initial Assessment of Anthropic's Findings on Lattice Cryptography</a> — independent assessment of the reported 2026 theoretical result and its estimated practicality against current parameter sets.</li>
+<li><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">NSA: Advises Immediate Transition to Post-Quantum Cryptography</a> and <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/">joint statement from ONCD, NSA, and CISA</a> — U.S. government statements cited in the December 2026 QRAMM overview.</li>
+<li><a href="https://blog.cloudflare.com/post-quantum-for-all/">Cloudflare: Defending against future threats: Cloudflare goes post-quantum</a> — an operator's account of hybrid key agreement and real-world interoperability issues; useful as deployment experience, not as current algorithm-selection guidance.</li>
+<li><a href="https://blog.cloudflare.com/project-quantum-leap/">Cloudflare: Cloudflare will be fully post-quantum in 2027</a> — provider-reported deployment progress, the distinction between encryption and authentication, and its own migration target.</li>
+<li><a href="https://signal.org/blog/pqxdh/">Signal: Quantum Resistance and the Signal Protocol</a> — overview of post-quantum initial key establishment in PQXDH.</li>
+<li><a href="https://security.apple.com/blog/imessage-pq3/">Apple Security Research: iMessage with PQ3</a> — Apple's description of post-quantum key establishment and ongoing rekeying for iMessage.</li>
+<li><a href="https://qramm.org/learn/living-in-a-post-quantum-world.html">QRAMM: Living in a Post-Quantum World</a> — accessible overview of current migration headlines, adoption examples, and cryptographic agility; product status and deployment figures are time-sensitive.</li>
+<li><a href="https://www.linkedin.com/pulse/understanding-post-quantum-cryptography-pqc-suryanshu-goswami-lsv4e/">Suryanshu Goswami: Understanding Post-Quantum Cryptography (PQC)</a> — approachable explanation of cryptographic basics, HNDL, and risk prioritization through data lifetime and migration time; published in 2023, so its forecasts and algorithm status need updating against current standards.</li>
+<li><a href="https://words.filippo.io/right-answers/">Filippo Valsorda: (Post-Quantum) Cryptographic Right Answers</a> — opinionated developer guidance on PQ key exchange, signatures, implementation choices, and migration urgency.</li>
+<li><a href="https://www.paloaltonetworks.com/cyberpedia/what-is-post-quantum-cryptography-pqc">Palo Alto Networks: What Is Post-Quantum Cryptography?</a> — overview of PQC algorithm families, transition planning, and enterprise inventory challenges; use NIST and protocol standards for authoritative algorithm status.</li>
+</ul>
+<h3 id="enterprise-and-implementation-perspectives">Enterprise and implementation perspectives</h3>
+<ul>
+<li><a href="https://sitic.org/post-quantum-security/">SITIC: Post-Quantum Security</a> — a 2026 Swiss industry event program describing organization-level migration topics, including cryptographic inventories, CBOM, prioritization, governance, procurement, and vendor readiness.</li>
+<li><a href="https://www.hashicorp.com/en/blog/preparing-for-the-post-quantum-era-discover-and-prioritize-now">HashiCorp: Preparing for the Post-Quantum Era — Discover and Prioritize Now</a> — further reading focused on discovery and prioritization.</li>
+<li><a href="https://www.blackberry.com/en/secure-communications/insights/glossary/post-quantum-cryptography">BlackBerry: Post-Quantum Cryptography</a> — implementation and operations considerations such as testing, telemetry, update paths, and constrained devices.</li>
+<li><a href="https://www.fortinet.com/resources/cyberglossary/post-quantum-cryptography">Fortinet: Post-Quantum Cryptography</a> — an enterprise-oriented overview of migration and hybrid deployment; check NIST's current project and FIPS publications for algorithm status.</li>
+<li><a href="https://outshift.cisco.com/blog/quantum/post-quantum-cryptography-quantum-safe">Cisco Outshift: Post-Quantum Cryptography — The Path to Becoming Quantum Safe</a> — additional introductory reading on PQC and quantum-safe migration.</li>
+<li>Okika et al., <a href="https://doi.org/10.5281/zenodo.14959440"><em>Assessing the Vulnerability of Traditional and Post-Quantum Cryptographic Systems through Penetration Testing and Strengthening Cyber Defenses with Zero Trust Security in the Era of Quantum Computing</em></a>, <em>International Journal of Innovative Science and Research Technology</em>, 10(2), 1240–1258 (2025) (<a href="https://zenodo.org/api/records/14959440/files/IJISRT25FEB1487.pdf/content">PDF</a>) — a review discussing PQC and Zero Trust as complementary controls; use NIST and protocol standards for authoritative algorithm and deployment requirements.</li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+  
+
+
+
+      
+    </article>
+  </div>
+
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Connect with me on email <a href="mailto:om.social@post.com">om.social@post.com</a>
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="mailto:om.social@post.com" target="_blank" rel="noopener" title="Email Gaz Light" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m20 8-8 5-8-5V6l8 5 8-5m0-2H4c-1.11 0-2 .89-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../../..", "features": ["navigation.indexes", "navigation.sections"], "search": "../../../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="https://unpkg.com/tablesort@5.2.1/dist/tablesort.min.js"></script>
+      
+        <script src="../../../../../javascripts/tablesort.js"></script>
+      
+        <script src="https://unpkg.com/mermaid@11/dist/mermaid.min.js"></script>
+      
+        <script src="../../../../../javascripts/mermaid.js"></script>
+      
+        <script src="../../../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

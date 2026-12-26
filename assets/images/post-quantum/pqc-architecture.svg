@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 780" role="img" aria-labelledby="title desc">
+  <title id="title">What post-quantum cryptography changes</title>
+  <desc id="desc">A two-part infographic. Classical RSA or ECDH and post-quantum ML-KEM or a hybrid exchange both feed a key derivation function and symmetric encryption. A separate signature lane shows classical signatures transitioning to ML-DSA or SLH-DSA.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#52647a"/>
+    </marker>
+    <style>
+      text { font-family: "IBM Plex Sans", "Segoe UI", Arial, sans-serif; fill: #18283d; }
+      .heading { font-size: 30px; font-weight: 700; }
+      .subheading { font-size: 18px; font-weight: 700; letter-spacing: 1px; }
+      .label { font-size: 19px; font-weight: 700; }
+      .small { font-size: 16px; }
+      .tiny { font-size: 14px; }
+    </style>
+  </defs>
+  <rect width="1480" height="780" rx="24" fill="#f4f7fb"/>
+  <text x="56" y="62" class="heading">What changes in post-quantum cryptography?</text>
+  <text x="56" y="96" class="small" fill="#43536a">Replace vulnerable public-key mechanisms; keep symmetric encryption doing the bulk-data work.</text>
+
+  <rect x="40" y="124" width="1400" height="408" rx="20" fill="#ffffff" stroke="#d7e0eb" stroke-width="2"/>
+  <text x="72" y="166" class="subheading" fill="#244f91">1 · KEY ESTABLISHMENT → SESSION ENCRYPTION</text>
+  <text x="72" y="204" class="small" fill="#52647a">Classical public-key exchange</text>
+
+  <rect x="72" y="220" width="275" height="86" rx="12" fill="#fff0ee" stroke="#d36b5e" stroke-width="2"/>
+  <text x="209" y="253" text-anchor="middle" class="label">RSA / ECDH</text>
+  <text x="209" y="280" text-anchor="middle" class="small">quantum-vulnerable setup</text>
+  <path d="M354 263H403" stroke="#52647a" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="414" y="220" width="145" height="86" rx="12" fill="#edf2f8" stroke="#8092a8" stroke-width="2"/>
+  <text x="486" y="253" text-anchor="middle" class="label">KDF</text>
+  <text x="486" y="280" text-anchor="middle" class="small">derive keys</text>
+  <path d="M566 263H615" stroke="#52647a" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="626" y="220" width="275" height="86" rx="12" fill="#e8f4ff" stroke="#4776a8" stroke-width="2"/>
+  <text x="763" y="253" text-anchor="middle" class="label">AES-GCM / ChaCha20</text>
+  <text x="763" y="280" text-anchor="middle" class="small">symmetric authenticated encryption</text>
+  <path d="M908 263H957" stroke="#52647a" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="968" y="220" width="200" height="86" rx="12" fill="#edf8f2" stroke="#5c9973" stroke-width="2"/>
+  <text x="1068" y="253" text-anchor="middle" class="label">Encrypted data</text>
+  <text x="1068" y="280" text-anchor="middle" class="small">traffic or stored files</text>
+  <rect x="1190" y="220" width="218" height="86" rx="12" fill="#fff7df" stroke="#d3a33b" stroke-width="2"/>
+  <text x="1299" y="251" text-anchor="middle" class="label">HNDL exposure</text>
+  <text x="1299" y="277" text-anchor="middle" class="tiny">record handshake + ciphertext</text>
+
+  <text x="72" y="355" class="small" fill="#52647a">Post-quantum or hybrid exchange</text>
+  <rect x="72" y="371" width="275" height="86" rx="12" fill="#e8f7f4" stroke="#3b927f" stroke-width="2"/>
+  <text x="209" y="404" text-anchor="middle" class="label">ML-KEM</text>
+  <text x="209" y="431" text-anchor="middle" class="small">or X25519 + ML-KEM</text>
+  <path d="M354 414H403" stroke="#52647a" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="414" y="371" width="145" height="86" rx="12" fill="#edf2f8" stroke="#8092a8" stroke-width="2"/>
+  <text x="486" y="404" text-anchor="middle" class="label">KDF</text>
+  <text x="486" y="431" text-anchor="middle" class="small">derive keys</text>
+  <path d="M566 414H615" stroke="#52647a" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="626" y="371" width="275" height="86" rx="12" fill="#e8f4ff" stroke="#4776a8" stroke-width="2"/>
+  <text x="763" y="404" text-anchor="middle" class="label">AES-GCM / ChaCha20</text>
+  <text x="763" y="431" text-anchor="middle" class="small">symmetric authenticated encryption</text>
+  <path d="M908 414H957" stroke="#52647a" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="968" y="371" width="200" height="86" rx="12" fill="#edf8f2" stroke="#5c9973" stroke-width="2"/>
+  <text x="1068" y="404" text-anchor="middle" class="label">Encrypted data</text>
+  <text x="1068" y="431" text-anchor="middle" class="small">same data layer</text>
+  <rect x="1190" y="371" width="218" height="86" rx="12" fill="#edf8f2" stroke="#5c9973" stroke-width="2"/>
+  <text x="1299" y="402" text-anchor="middle" class="label">New protection</text>
+  <text x="1299" y="429" text-anchor="middle" class="tiny">against known quantum attacks</text>
+
+  <rect x="40" y="554" width="1400" height="174" rx="20" fill="#ffffff" stroke="#d7e0eb" stroke-width="2"/>
+  <text x="72" y="598" class="subheading" fill="#6944a2">2 · DIGITAL SIGNATURES → AUTHENTICITY</text>
+  <rect x="72" y="621" width="350" height="72" rx="12" fill="#fff0ee" stroke="#d36b5e" stroke-width="2"/>
+  <text x="247" y="652" text-anchor="middle" class="label">RSA / ECDSA signatures</text>
+  <text x="247" y="678" text-anchor="middle" class="small">certificates · software · device identity</text>
+  <path d="M438 657H500" stroke="#52647a" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="512" y="621" width="350" height="72" rx="12" fill="#f1ebfb" stroke="#8061b1" stroke-width="2"/>
+  <text x="687" y="652" text-anchor="middle" class="label">ML-DSA / SLH-DSA</text>
+  <text x="687" y="678" text-anchor="middle" class="small">post-quantum signature standards</text>
+  <text x="906" y="647" class="small" fill="#43536a">Signatures establish authenticity and integrity;</text>
+  <text x="906" y="676" class="small" fill="#43536a">they do not encrypt or hide the signed content.</text>
+  <text x="56" y="758" class="tiny" fill="#52647a">Conceptual only: exact algorithms and combinations depend on the protocol and deployment.</text>
+</svg>

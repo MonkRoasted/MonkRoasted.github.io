@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 560" role="img" aria-labelledby="title desc">
+  <title id="title">A practical post-quantum cryptography migration cycle</title>
+  <desc id="desc">Six connected stages: discover cryptographic dependencies, prioritize by data lifetime and service criticality, prepare ownership vendors and crypto agility, pilot and test, deploy with rollback, and monitor fleet telemetry and changing standards. Monitoring loops back to discovery.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#52647a"/>
+    </marker>
+    <marker id="loop-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#6880a0"/>
+    </marker>
+    <style>
+      text { font-family: "IBM Plex Sans", "Segoe UI", Arial, sans-serif; fill: #18283d; }
+      .heading { font-size: 30px; font-weight: 700; }
+      .subheading { font-size: 17px; font-weight: 700; letter-spacing: .7px; }
+      .body { font-size: 16px; }
+      .number { font-size: 17px; font-weight: 700; fill: #ffffff; }
+      .note { font-size: 15px; fill: #43536a; }
+    </style>
+  </defs>
+  <rect width="1480" height="560" rx="24" fill="#f4f7fb"/>
+  <text x="52" y="62" class="heading">A PQC migration is a lifecycle, not a one-time upgrade</text>
+  <text x="52" y="95" class="body" fill="#43536a">Make cryptography discoverable, prioritize by risk, then keep learning from deployment.</text>
+
+  <g>
+    <rect x="40" y="142" width="210" height="218" rx="18" fill="#e7f1ff" stroke="#5c83b5" stroke-width="2"/>
+    <circle cx="72" cy="178" r="20" fill="#37679e"/><text x="72" y="184" text-anchor="middle" class="number">1</text>
+    <text x="102" y="184" class="subheading">DISCOVER</text>
+    <text x="60" y="226" class="body"><tspan x="60" dy="0">Map algorithms,</tspan><tspan x="60" dy="25">protocols, keys,</tspan><tspan x="60" dy="25">certificates, services</tspan><tspan x="60" dy="25">and owners.</tspan></text>
+  </g>
+  <path d="M254 251H277" stroke="#52647a" stroke-width="3" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="286" y="142" width="210" height="218" rx="18" fill="#fff5df" stroke="#d0a34a" stroke-width="2"/>
+    <circle cx="318" cy="178" r="20" fill="#ad7920"/><text x="318" y="184" text-anchor="middle" class="number">2</text>
+    <text x="348" y="184" class="subheading">PRIORITIZE</text>
+    <text x="306" y="226" class="body"><tspan x="306" dy="0">Rank by data</tspan><tspan x="306" dy="25">confidentiality life,</tspan><tspan x="306" dy="25">service criticality</tspan><tspan x="306" dy="25">and exposure.</tspan></text>
+  </g>
+  <path d="M500 251H523" stroke="#52647a" stroke-width="3" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="532" y="142" width="210" height="218" rx="18" fill="#f0eafb" stroke="#8a70b7" stroke-width="2"/>
+    <circle cx="564" cy="178" r="20" fill="#6c4a9d"/><text x="564" y="184" text-anchor="middle" class="number">3</text>
+    <text x="594" y="184" class="subheading">PREPARE</text>
+    <text x="552" y="226" class="body"><tspan x="552" dy="0">Set owners, budgets,</tspan><tspan x="552" dy="25">vendor milestones</tspan><tspan x="552" dy="25">and crypto-agility</tspan><tspan x="552" dy="25">requirements.</tspan></text>
+  </g>
+  <path d="M746 251H769" stroke="#52647a" stroke-width="3" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="778" y="142" width="210" height="218" rx="18" fill="#e8f7f4" stroke="#55a08d" stroke-width="2"/>
+    <circle cx="810" cy="178" r="20" fill="#32816f"/><text x="810" y="184" text-anchor="middle" class="number">4</text>
+    <text x="840" y="184" class="subheading">PILOT</text>
+    <text x="798" y="226" class="body"><tspan x="798" dy="0">Test hybrid paths,</tspan><tspan x="798" dy="25">latency, message</tspan><tspan x="798" dy="25">sizes, devices and</tspan><tspan x="798" dy="25">interoperability.</tspan></text>
+  </g>
+  <path d="M992 251H1015" stroke="#52647a" stroke-width="3" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="1024" y="142" width="210" height="218" rx="18" fill="#e9f4fb" stroke="#5d92aa" stroke-width="2"/>
+    <circle cx="1056" cy="178" r="20" fill="#397a93"/><text x="1056" y="184" text-anchor="middle" class="number">5</text>
+    <text x="1086" y="184" class="subheading">DEPLOY</text>
+    <text x="1044" y="226" class="body"><tspan x="1044" dy="0">Roll out in stages</tspan><tspan x="1044" dy="25">with key rotation,</tspan><tspan x="1044" dy="25">certificate updates</tspan><tspan x="1044" dy="25">and rollback plans.</tspan></text>
+  </g>
+  <path d="M1238 251H1261" stroke="#52647a" stroke-width="3" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="1270" y="142" width="170" height="218" rx="18" fill="#edf8f2" stroke="#67a27b" stroke-width="2"/>
+    <circle cx="1302" cy="178" r="20" fill="#41815a"/><text x="1302" y="184" text-anchor="middle" class="number">6</text>
+    <text x="1332" y="184" class="subheading">MONITOR</text>
+    <text x="1290" y="226" class="body"><tspan x="1290" dy="0">Track success,</tspan><tspan x="1290" dy="25">latency, errors</tspan><tspan x="1290" dy="25">and new standards.</tspan></text>
+  </g>
+
+  <path d="M1355 374V444H150V374" fill="none" stroke="#6880a0" stroke-width="3" stroke-dasharray="9 8" marker-end="url(#loop-arrow)"/>
+  <rect x="436" y="420" width="608" height="58" rx="29" fill="#ffffff" stroke="#d7e0eb" stroke-width="2"/>
+  <text x="740" y="456" text-anchor="middle" class="note">Reassess as services, threat models, vendors and standards change.</text>
+  <text x="52" y="524" class="note">Keep the inventory current throughout discovery, rollout and operations.</text>
+</svg>
