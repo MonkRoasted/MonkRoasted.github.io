@@ -757,7 +757,7 @@
           
           <li class="md-meta__item">
             
-              25 min read
+              26 min read
             
           </li>
         
@@ -986,6 +986,8 @@
 </tr>
 </tbody>
 </table>
+<p><img alt="A dot-for-byte comparison of a 32-byte X25519 public share and a 1,184-byte ML-KEM-768 encapsulation key." src="../../../assets/images/post-quantum/x25519-vs-ml-kem-768.png" /></p>
+<p><em>The illustration compares only these two public-key inputs: the ML-KEM-768 encapsulation key is exactly 37 times the size of the X25519 public share. It is not a comparison of every PQC key, total handshake size, or symmetric encryption key. The sizes are specified in <a href="https://datatracker.ietf.org/doc/html/rfc7748">RFC 7748</a> and <a href="https://csrc.nist.gov/pubs/fips/203/final">NIST FIPS 203</a>.</em></p>
 <p>The ML-KEM values are specified in <a href="https://csrc.nist.gov/pubs/fips/203/final">NIST FIPS 203</a>; X25519's 32-byte value is specified in <a href="https://datatracker.ietf.org/doc/html/rfc7748">RFC 7748</a>. Exact wire encodings vary by protocol.</p>
 <p>Some deployments use <strong>hybrid key establishment</strong> during transition. A hybrid combines a classical key agreement with a PQC mechanism, then derives a session key from both contributions. The intended benefit is that the connection remains protected if at least one component remains secure. Cloudflare's early deployment account describes both the rationale for hybrid key agreement and practical compatibility problems caused by larger handshake messages and middleboxes. Hybridization is not a magic checkbox: protocol design must specify how the secrets are combined, prevent downgrade attacks, and be reviewed against the relevant standards.</p>
 <h4 id="signatures-certificates-and-trust-chains"><a class="toclink" href="../../2026/12/26/post-quantum-cryptography-explained-what-changes-what-doesnt-and-what-to-do-now/#signatures-certificates-and-trust-chains">Signatures, certificates, and trust chains</a></h4>
